@@ -155,3 +155,5 @@ cython_debug/
 *.conf
 .aws
 news-venv
+# Spark streaming output and checkpoint state
+files/

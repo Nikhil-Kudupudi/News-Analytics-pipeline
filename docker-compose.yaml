@@ -81,7 +81,6 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
     - ${AIRFLOW_PROJ_DIR:-.}/kafka:/opt/airflow/kafka 
     - ${AIRFLOW_PROJ_DIR:-.}/apis:/opt/airflow/apis
-    - ${AIRFLOW_PROJ_DIR:-.}/dbt_project:/opt/airflow/dbt_project
     - ${AIRFLOW_PROJ_DIR:-.}/pipelines:/opt/airflow/pipelines
     - ${AIRFLOW_PROJ_DIR:-.}/utils:/opt/airflow/utils
     - ${AIRFLOW_PROJ_DIR:-.}/spark_Streaming:/opt/airflow/spark_Streaming

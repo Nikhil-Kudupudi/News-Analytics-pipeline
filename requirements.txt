@@ -3,7 +3,6 @@ python-dotenv
 fastapi
 uvicorn
 confluent-kafka
-dbt-core
 apache-airflow
 apache-airflow-providers-common-messaging
 prefect
