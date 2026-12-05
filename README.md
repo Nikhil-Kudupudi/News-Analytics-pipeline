@@ -47,14 +47,20 @@ input, which is why the scaffold never grew past `dbt init`.
 ## Running it
 
 ```bash
-cp config.conf.example config.conf      # fill in NewsAPI, AWS, Kafka, Snowflake
+cp config.conf.example config/config.conf   # the loader reads config/config.conf
 docker compose up airflow-init
 docker compose up
 ```
 
-`config.conf` is gitignored (`*.conf`), so credentials stay out of the repo.
+`config/config.conf` is gitignored (`*.conf`), so credentials stay out of the repo. The example file
+only has the `news_api` section; the code also reads these sections and keys (add them yourself):
+`aws` (`aws_access_key_id`, `aws_secret_access_key`, `region`, `bucket_name`), `kafka`
+(`bootstrap.servers`, `group.id`, `auto.offset.reset`), `topics` (`getEverything`, `getTopHeadlines`,
+`getTopSources`) and `snowflake` (`account`, `user`, `password`, `database`, `schema`, `warehouse`, `role`).
 
-Then, with Kafka up:
+The compose file starts only the Airflow stack; it has no Kafka broker, so bring your own.
+
+Then, with a Kafka broker reachable at `bootstrap.servers`:
 
 ```bash
 python kafka/producer.py                     # publish headlines
